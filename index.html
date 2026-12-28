@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1.4. Funkcje trygonometryczne dowolnego kąta — Grupa A</title>
+  <script>
+    tailwind = { config: { darkMode: 'class', theme: { extend: {} } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -620,10 +624,101 @@
       padding: 40px 20px;
       color: var(--muted);
     }
+
+
+    /* Tailwind-assisted responsive layout: tested for narrow phones (including 402px). */
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    body, body * { min-width: 0; }
+    img, canvas, svg, video { max-width: 100%; }
+    #mainContent, .layout, .card, .task-head, .task-title-wrap { min-width: 0; }
+    .layout { width: min(100%, 1320px); }
+    .card { overflow-wrap: anywhere; }
+    .task-title, .brand h1, .brand-sub, .mini-box, .deep-box { overflow-wrap: anywhere; }
+    .sciagawka-grid, .deep-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .canvas-frame { width: 100%; min-width: 0; overflow: hidden; }
+    canvas.grid-canvas { display: block; width: 100%; height: auto; aspect-ratio: 760 / 310; }
+    .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0 6px; }
+    pre, code { max-width: 100%; overflow-wrap: anywhere; }
+    button, input, select { max-width: 100%; }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; gap: 9px; }
+      .topbar-row { align-items: flex-start; gap: 9px; }
+      .brand { width: 100%; align-items: flex-start; gap: 8px; }
+      .brand-badge { font-size: .68rem; padding: 6px 7px; }
+      .brand h1 { font-size: 1rem; line-height: 1.25; }
+      .brand-sub { font-size: .72rem; line-height: 1.35; margin-top: 3px; }
+      .progress-wrap { width: 100%; min-width: 0; flex: 1 1 100%; }
+      .controls-row { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 8px; }
+      .search-box { width: 100%; min-width: 0; }
+      .pill-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 4px; }
+      .pill-group .pill { justify-content: center; padding: 8px 2px; font-size: .72rem; white-space: normal; }
+      .controls-row > .btn { width: 100%; justify-content: center; min-height: 40px; }
+      .layout { display: flex; flex-direction: column; gap: 12px; margin: 12px auto 32px; padding: 0 10px; }
+      .sidebar { width: 100%; padding: 10px; }
+      .nav-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .nav-item { padding: 8px; font-size: .78rem; min-width: 0; }
+      .sidebar-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sidebar-footer .btn { justify-content: center; padding: 8px 5px; font-size: .72rem; }
+      .card { padding: 14px; margin-bottom: 12px; border-radius: 12px; }
+      .task-head { align-items: flex-start; gap: 8px; }
+      .task-title { font-size: 1.12rem; line-height: 1.3; }
+      .task-title-wrap { width: 100%; }
+      .sciagawka-grid, .deep-grid { grid-template-columns: minmax(0, 1fr); }
+      .mini-box, .deep-box { padding: 10px; }
+      .canvas-caption { flex-wrap: wrap; }
+      .task-actions, .task-tools, .answer-row { flex-wrap: wrap; }
+      .task-actions > *, .task-tools > * { max-width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .layout { padding-left: 8px; padding-right: 8px; }
+      .topbar-inner { padding-left: 9px; padding-right: 9px; }
+      .card { padding: 12px; }
+      .pill-group { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .pill-group .pill { font-size: .68rem; }
+      .nav-list { grid-template-columns: minmax(0, 1fr); }
+      .sidebar-footer { grid-template-columns: minmax(0, 1fr); }
+      .task-title { font-size: 1.02rem; }
+      .katex { font-size: .94em; }
+    }
+
+    /* Theme tokens are switched by the .dark class on <html>. */
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb; --surface: #ffffff; --surface-2: #f8fafc;
+      --ink: #0f172a; --muted: #475569; --line: #dbe2ec;
+      --accent-soft: #eff6ff; --ok-soft: #dcfce7; --warn-soft: #fef3c7; --bad-soft: #fee2e2;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #0b1220; --surface: #111c2e; --surface-2: #17243a;
+      --ink: #e5edf8; --muted: #a8b6ca; --line: #2b3a50;
+      --accent-soft: #172d4d; --ok-soft: #123523; --warn-soft: #3a2b12; --bad-soft: #421f27;
+      --shadow: 0 8px 24px rgba(0,0,0,.24);
+    }
+    html.dark body { background: var(--bg); color: var(--ink); }
+    html.dark .topbar { background: rgba(15, 23, 42, .94); border-color: var(--line); }
+    html.dark .sidebar, html.dark .card, html.dark .mini-box, html.dark .deep-box,
+    html.dark .search-box input, html.dark .pill, html.dark .btn { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    html.dark .sciagawka { background: linear-gradient(180deg, #13233a 0%, #111c2e 100%); border-color: #28466d; }
+    html.dark .nav-item { color: var(--ink); }
+    html.dark .nav-item:hover { background: var(--accent-soft); color: #93c5fd; }
+    html.dark .nav-item.done { background: #123523; border-color: #246341; }
+    html.dark .nav-check { background: var(--surface-2); border-color: #64748b; }
+    html.dark .progress-track { background: #29384d; }
+    html.dark .task-head, html.dark .sidebar-footer { border-color: var(--line); }
+    html.dark .mini-box h3, html.dark .deep-box b { color: #93c5fd; }
+    html.dark .trap-box { background: #421f27; border-color: #7f303d; color: #fecdd3; }
+    html.dark .btn:hover, html.dark .pill:hover { background: var(--surface-2); }
+    html.dark .pill.active, html.dark .btn.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+    html.dark .btn.quiz-active { background: #a16207; border-color: #a16207; color: #fff; }
+    html.dark input, html.dark textarea, html.dark select { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+    html.dark .katex { color: var(--ink); }
+
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar w-full">
     <div class="topbar-inner">
       <div class="topbar-row">
         <div class="brand">
@@ -658,11 +753,12 @@
 
         <button class="btn active" id="studyModeBtn">📖 Tryb nauki</button>
         <button class="btn" id="quizModeBtn">🧪 Quiz / Sprawdź się</button>
+        <button class="btn" id="themeToggle" type="button" aria-label="Przełącz motyw" aria-pressed="false">🌙 Ciemny motyw</button>
       </div>
     </div>
   </header>
 
-  <div class="layout">
+  <div class="layout mx-auto w-full max-w-screen-2xl">
     <aside class="sidebar">
       <p class="sidebar-title">Nawigacja</p>
       <nav class="nav-list" id="navList">
@@ -676,7 +772,7 @@
       </div>
     </aside>
 
-    <main id="mainContent">
+    <main id="mainContent" class="min-w-0 w-full">
       <section class="card sciagawka" id="sciagawka">
         <div class="task-head">
           <div class="task-title-wrap">
@@ -1701,6 +1797,26 @@ b) 217°   |    \\ c) 333°`,
       saveDone();
       renderTasks();
     });
+
+    // Light/dark mode: restore saved preference, otherwise follow the OS setting.
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("themeToggle");
+      const storageKey = "trygonometria_grupa_a_theme_v2";
+      let saved = null;
+      try { saved = localStorage.getItem(storageKey); } catch (_) {}
+      const initialDark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const applyTheme = (dark) => {
+        root.classList.toggle("dark", dark);
+        root.dataset.theme = dark ? "dark" : "light";
+        button.textContent = dark ? "☀️ Jasny motyw" : "🌙 Ciemny motyw";
+        button.setAttribute("aria-pressed", String(dark));
+        button.setAttribute("aria-label", dark ? "Przełącz na jasny motyw" : "Przełącz na ciemny motyw");
+        try { localStorage.setItem(storageKey, dark ? "dark" : "light"); } catch (_) {}
+      };
+      applyTheme(initialDark);
+      button.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
+    })();
 
     window.addEventListener("DOMContentLoaded", () => {
       updateProgress();

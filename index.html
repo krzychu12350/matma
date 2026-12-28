@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.4. Funkcje trygonometryczne dowolnego kąta — Grupa A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe2ec;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --violet: #6d28d9;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #16a34a);
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      min-width: 180px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill, .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill:hover, .btn:hover {
+      border-color: #94a3b8;
+      background: var(--surface-2);
+    }
+
+    .pill.active, .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn.quiz-active {
+      background: var(--warn);
+      color: #fff;
+      border-color: var(--warn);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 20px auto 56px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 124px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+
+    .nav-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-item.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .nav-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #fff;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-item.done .nav-check {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .sidebar-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sciagawka {
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .sciagawka-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .task-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .task-num {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tresc {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    /* Interactive Canvas & Diagram Section */
+    .visual-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafcff;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .visual-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .visual-toolbar-left, .visual-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    canvas.grid-canvas {
+      display: block;
+      width: 100%;
+      height: 310px;
+    }
+
+    .canvas-caption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ascii-box {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Explanation */
+    .intuition {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+    }
+
+    .steps {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    .steps li {
+      margin-bottom: 7px;
+    }
+
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .answer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid #86efac;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+
+    /* Quiz box */
+    .quiz-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      min-width: 220px;
+      background: #fff;
+    }
+
+    .quiz-feedback {
+      margin-top: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .quiz-feedback.ok { color: var(--ok); }
+    .quiz-feedback.bad { color: var(--bad); }
+
+    /* Deep explanation panel */
+    .deep-panel {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .deep-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .deep-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--violet);
+    }
+
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .deep-box {
+      background: var(--surface);
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.89rem;
+    }
+
+    .deep-box b {
+      display: block;
+      color: #4c1d95;
+      margin-bottom: 3px;
+    }
+
+    .trap-box {
+      background: var(--bad-soft);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .justified-steps {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 0.91rem;
+    }
+
+    .justified-steps li {
+      margin-bottom: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge">MATURA / LICEUM</span>
+          <div>
+            <h1>1.4. Funkcje trygonometryczne dowolnego kąta — Grupa A</h1>
+            <div class="brand-sub">Interaktywny poradnik od zera • 12 zadań • Układy współrzędnych w kratkę</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Postęp nauki">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">0 / 12</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Szukaj zadania lub hasła (np. 765, P(-3,5), ćwiartka)..." />
+        </div>
+
+        <div class="pill-group" id="quadrantFilters" role="group" aria-label="Filtr ćwiartek">
+          <button class="pill active" data-quad="all">Wszystkie</button>
+          <button class="pill" data-quad="I">I ćw.</button>
+          <button class="pill" data-quad="II">II ćw.</button>
+          <button class="pill" data-quad="III">III ćw.</button>
+          <button class="pill" data-quad="IV">IV ćw.</button>
+        </div>
+
+        <button class="btn active" id="studyModeBtn">📖 Tryb nauki</button>
+        <button class="btn" id="quizModeBtn">🧪 Quiz / Sprawdź się</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="sidebar-title">Nawigacja</p>
+      <nav class="nav-list" id="navList">
+        <a class="nav-item" href="#sciagawka">
+          <span>📘 Ściągawka na start</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-sm" id="expandAllBtn">Pokaż wszystkie kroki</button>
+        <button class="btn btn-sm" id="resetProgressBtn">Wyczyść postęp</button>
+      </div>
+    </aside>
+
+    <main id="mainContent">
+      <section class="card sciagawka" id="sciagawka">
+        <div class="task-head">
+          <div class="task-title-wrap">
+            <span class="task-num">START</span>
+            <h2 class="task-title">Ściągawka na start — co musisz wiedzieć</h2>
+          </div>
+        </div>
+        <p>
+          W trygonometrii kąt zaczyna się na dodatniej półosi $OX$ ($0^\circ$). Obrót <strong>przeciwnie do wskazówek zegara</strong> daje kąt dodatni, a <strong>zgodnie</strong> — ujemny. Pełny obrót to $360^\circ$.
+        </p>
+        <div class="sciagawka-grid">
+          <div class="mini-box">
+            <h3>1. Pełne obroty</h3>
+            Kąty $\alpha$ i $\alpha + 360^\circ \cdot k$ ($k \in \mathbb{Z}$) mają <strong>to samo ramię końcowe</strong>.
+          </div>
+          <div class="mini-box">
+            <h3>2. Znaki w ćwiartkach</h3>
+            <b>I:</b> wszystkie (+)<br />
+            <b>II:</b> tylko $\sin$ (+)<br />
+            <b>III:</b> $\operatorname{tg}, \operatorname{ctg}$ (+)<br />
+            <b>IV:</b> tylko $\cos$ (+)
+          </div>
+          <div class="mini-box">
+            <h3>3. Punkt $P(x, y)$</h3>
+            $r = \sqrt{x^2 + y^2}$<br />
+            $\sin\alpha = \frac{y}{r}$, $\cos\alpha = \frac{x}{r}$<br />
+            $\operatorname{tg}\alpha = \frac{y}{x}$, $\operatorname{ctg}\alpha = \frac{x}{y}$
+          </div>
+          <div class="mini-box">
+            <h3>4. Kąty ostre</h3>
+            $30^\circ$: $\sin=\frac{1}{2}$, $\cos=\frac{\sqrt{3}}{2}$, $\operatorname{tg}=\frac{\sqrt{3}}{3}$<br />
+            $45^\circ$: $\sin=\cos=\frac{\sqrt{2}}{2}$, $\operatorname{tg}=1$<br />
+            $60^\circ$: $\sin=\frac{\sqrt{3}}{2}$, $\cos=\frac{1}{2}$, $\operatorname{tg}=\sqrt{3}$
+          </div>
+        </div>
+      </section>
+
+      <div id="tasksContainer"></div>
+      <div id="emptyState" class="card empty-state hidden">
+        Brak zadań pasujących do wybranego filtra lub wyszukiwania.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const TASKS = [
+      {
+        id: 1,
+        quadrants: ["I"],
+        tag: "Ramię końcowe • I ćw.",
+        tresc: "Ramię końcowe kąta $\\alpha = 40^\\circ$ nie pokrywa się z ramieniem końcowym kąta o mierze: A. $-1400^\\circ$, B. $-1040^\\circ$, C. $1440^\\circ$, D. $1840^\\circ$.",
+        intuition: "Dwa kąty mają to samo ramię końcowe, gdy ich różnica dzieli się bez reszty przez $360^\\circ$. Kąt $1440^\\circ = 4 \\cdot 360^\\circ$ leży na dodatniej osi $OX$ ($0^\\circ$), a nie na $40^\\circ$.",
+        steps: [
+          "<strong>A:</strong> $-1400^\\circ - 40^\\circ = -1440^\\circ$, a $-1440^\\circ : 360^\\circ = -4$ (liczba całkowita — pokrywa się).",
+          "<strong>B:</strong> $-1040^\\circ - 40^\\circ = -1080^\\circ$, a $-1080^\\circ : 360^\\circ = -3$ (liczba całkowita — pokrywa się).",
+          "<strong>C:</strong> $1440^\\circ - 40^\\circ = 1400^\\circ$, a $1400^\\circ : 360^\\circ \\approx 3{,}89$ (ułamek — <strong>nie pokrywa się</strong>).",
+          "<strong>D:</strong> $1840^\\circ - 40^\\circ = 1800^\\circ$, a $1800^\\circ : 360^\\circ = 5$ (liczba całkowita — pokrywa się)."
+        ],
+        deep: {
+          geometry: "Obrót o pełne $360^\\circ$ wraca dokładnie na to samo ramię. Ramię końcowe $\\alpha = 40^\\circ$ to rodzina kątów $40^\\circ + 360^\\circ \\cdot k$.",
+          theorems: "Okresowość miary kątowej ($\\bmod 360^\\circ$) oraz podzielność różnicy przez $360$.",
+          signs: "Wszystkie kąty w treści są w I ćwiartce lub na osi $OX$; tu kluczowe jest nie ćwiartkowe znaki, lecz reszta z dzielenia przez $360^\\circ$.",
+          turns: "Odejmujemy $40^\\circ$, aby sprawdzić, czy kąt jest postaci $40^\\circ + 360^\\circ \\cdot k$. Dla C dostajemy $1440^\\circ = 4 \\cdot 360^\\circ$ (oś $OX$, czyli $0^\\circ$).",
+          trap: "Pułapka: $1440^\\circ$ jest wielokrotnością $360^\\circ$, więc łatwo pomyśleć, że „pasuje do okręgu” — ale to $0^\\circ$, a nie $40^\\circ$.",
+          justifiedSteps: [
+            "Ustawiamy warunek równoważności ramion: $\\beta - 40^\\circ = 360^\\circ \\cdot k$ dla $k \\in \\mathbb{Z}$ (bo pełny obrót nie zmienia półprostej).",
+            "Dla A, B i D iloraz $(\\beta - 40^\\circ)/360^\\circ$ wynosi odpowiednio $-4, -3, 5$ — to liczby całkowite, więc ramiona pokrywają się.",
+            "Dla C mamy $(1440^\\circ - 40^\\circ)/360^\\circ = 1400/360 \\notin \\mathbb{Z}$, więc to jedyna błędna (szukana) odpowiedź."
+          ]
+        },
+        answer: "Odpowiedź: C",
+        quiz: { type: "choice", options: ["A", "B", "C", "D"], correct: "C" },
+        ascii: `          y
+          ^
+          |      / 40° (oraz A, B, D)
+          |    /
+          |  /
+----------+--------> 1440° (C) x
+          |O
+          |`,
+        canvas: {
+          type: "task1",
+          baseDeg: 40,
+          compareDeg: 0,
+          unitScale: 55,
+          caption: "Niebieskie ramię: 40° (oraz A, B, D). Czerwone przerywane: 1440° = 4·360° = 0°."
+        }
+      },
+      {
+        id: 2,
+        quadrants: ["I", "II", "III", "IV"],
+        tag: "Ćwiartki • C: 88°",
+        tresc: "Wskaż miarę kąta, którego końcowe ramię leży w I ćwiartce układu współrzędnych: A. $1208^\\circ$, B. $648^\\circ$, C. $-632^\\circ$, D. $-132^\\circ$.",
+        intuition: "Dodajemy lub odejmujemy $360^\\circ$, aż kąt trafi do $\\langle 0^\\circ; 360^\\circ)$. I ćwiartka to $(0^\\circ; 90^\\circ)$.",
+        steps: [
+          "<strong>A:</strong> $1208^\\circ - 3 \\cdot 360^\\circ = 128^\\circ$ (II ćw.).",
+          "<strong>B:</strong> $648^\\circ - 360^\\circ = 288^\\circ$ (IV ćw.).",
+          "<strong>C:</strong> $-632^\\circ + 2 \\cdot 360^\\circ = 88^\\circ \\in (0^\\circ; 90^\\circ)$ (<strong>I ćw.</strong>).",
+          "<strong>D:</strong> $-132^\\circ + 360^\\circ = 228^\\circ$ (III ćw.)."
+        ],
+        deep: {
+          geometry: "Po odrzuceniu pełnych obrotów patrzymy, w którym z czterech kwadrantów układu współrzędnych zatrzymuje się ramię końcowe.",
+          theorems: "Podział płaszczyzny na ćwiartki: I $(0^\\circ,90^\\circ)$, II $(90^\\circ,180^\\circ)$, III $(180^\\circ,270^\\circ)$, IV $(270^\\circ,360^\\circ)$.",
+          signs: "W I ćwiartce $x > 0$ i $y > 0$, więc wszystkie funkcje trygonometryczne są dodatnie; $88^\\circ$ jest tuż przed osią $OY$.",
+          turns: "Dla kątów dodatnich odejmujemy $360^\\circ \\cdot k$, dla ujemnych dodajemy $360^\\circ \\cdot k$, aż wynik trafi do $\\langle 0^\\circ; 360^\\circ)$.",
+          trap: "Pułapka: przy $-632^\\circ$ dodanie tylko jednego $360^\\circ$ daje $-272^\\circ$ — trzeba dodać $720^\\circ$, żeby uzyskać kąt dodatni $88^\\circ$.",
+          justifiedSteps: [
+            "Sprowadzamy A do $128^\\circ$ (między $90^\\circ$ a $180^\\circ$ $\\Rightarrow$ II ćwiartka).",
+            "Sprowadzamy B do $288^\\circ$ (między $270^\\circ$ a $360^\\circ$ $\\Rightarrow$ IV ćwiartka).",
+            "Dodajemy $720^\\circ$ do C: $-632^\\circ + 720^\\circ = 88^\\circ$ (między $0^\\circ$ a $90^\\circ$ $\\Rightarrow$ I ćwiartka)."
+          ]
+        },
+        answer: "Odpowiedź: C ($88^\\circ$)",
+        quiz: { type: "choice", options: ["A", "B", "C", "D"], correct: "C" },
+        ascii: `          y
+          ^  | 88° (C - I ćw.)
+  128° (A)|  |
+      \\   |  /
+-------+--+--------> x
+      /   |O  \\
+  228° (D)|    \\ 288° (B)`,
+        canvas: {
+          type: "task2",
+          angles: [
+            { label: "A: 128°", deg: 128, color: "#64748b" },
+            { label: "B: 288°", deg: 288, color: "#64748b" },
+            { label: "C: 88°", deg: 88, color: "#15803d", highlight: true },
+            { label: "D: 228°", deg: 228, color: "#64748b" }
+          ],
+          caption: "Podświetlona na zielono I ćwiartka (0°–90°): kąt C po dwóch obrotach to 88°."
+        }
+      },
+      {
+        id: 3,
+        quadrants: ["I", "III", "IV"],
+        tag: "Postać α + 360°·k",
+        tresc: "Zapisz podane miary kątów w postaci $\\alpha + 360^\\circ \\cdot k$, gdzie $\\alpha \\in \\langle 0^\\circ; 360^\\circ)$, a $k \\in \\mathbb{Z}$: a) $764^\\circ$, b) $-863^\\circ$, c) $-1467^\\circ$.",
+        intuition: "Liczba $k$ mówi, ile pełnych obrotów ($360^\\circ$) odejmujemy lub dodajemy, aby reszta $\\alpha$ była w przedziale $\\langle 0^\\circ; 360^\\circ)$.",
+        steps: [
+          "<strong>a) $764^\\circ$:</strong> $764^\\circ - 2 \\cdot 360^\\circ = 764^\\circ - 720^\\circ = 44^\\circ \\implies 44^\\circ + 360^\\circ \\cdot 2$.",
+          "<strong>b) $-863^\\circ$:</strong> $-863^\\circ + 3 \\cdot 360^\\circ = -863^\\circ + 1080^\\circ = 217^\\circ \\implies 217^\\circ + 360^\\circ \\cdot (-3)$.",
+          "<strong>c) $-1467^\\circ$:</strong> $-1467^\\circ + 5 \\cdot 360^\\circ = -1467^\\circ + 1800^\\circ = 333^\\circ \\implies 333^\\circ + 360^\\circ \\cdot (-5)$."
+        ],
+        deep: {
+          geometry: "Rozkładamy kąt na część podstawową $\\alpha \\in \\langle 0^\\circ; 360^\\circ)$ oraz liczbę pełnych obrotów ze znakiem (kierunek obrotu).",
+          theorems: "Dzielenie z resztą w zbiorze liczb całkowitych: $\\beta = \\alpha + 360^\\circ \\cdot k$.",
+          signs: "Znak $k$ mówi o kierunku odjętych obrotów: $k > 0$ oznacza, że kąt był większy niż $\\alpha$, a $k < 0$ — że mniejszy (ujemny).",
+          turns: "Dla $-863^\\circ$ bierzemy $k = -3$ ($360\\cdot(-3)=-1080$), bo $-863 - (-1080) = 217^\\circ \\in \\langle 0^\\circ; 360^\\circ)$.",
+          trap: "Pułapka: w zapisie $\\alpha + 360^\\circ \\cdot k$ reszta $\\alpha$ NIE może być ujemna (np. $-143^\\circ$ dla b) jest niepoprawne).",
+          justifiedSteps: [
+            "W a) $764 = 2\\cdot 360 + 44$, więc $\\alpha = 44^\\circ$ i $k = 2$.",
+            "W b) najmniejsza wielokrotność $360^\\circ$ $\\ge 863^\\circ$ to $1080^\\circ = 3\\cdot 360^\\circ$, stąd $k = -3$ i $\\alpha = 217^\\circ$.",
+            "W c) najmniejsza wielokrotność $360^\\circ$ $\\ge 1467^\\circ$ to $1800^\\circ = 5\\cdot 360^\\circ$, stąd $k = -5$ i $\\alpha = 333^\\circ$."
+          ]
+        },
+        answer: "a) 44°+360°·2, b) 217°+360°·(-3), c) 333°+360°·(-5)",
+        quiz: { type: "text", hint: "Podaj reszty α po przecinku, np. 44, 217, 333", checks: ["44", "217", "333"] },
+        ascii: `          y
+          ^      / a) 44°
+          |    /
+          |  /
+----------+--------> x
+      /   |O  \\
+b) 217°   |    \\ c) 333°`,
+        canvas: {
+          type: "task3",
+          angles: [
+            { label: "a) 44°", deg: 44, color: "#1d4ed8" },
+            { label: "b) 217°", deg: 217, color: "#6d28d9" },
+            { label: "c) 333°", deg: 333, color: "#b91c1c" }
+          ],
+          caption: "Położenie ramion końcowych dla reszt α: 44° (I ćw.), 217° (III ćw.), 333° (IV ćw.)."
+        }
+      },
+      {
+        id: 4,
+        quadrants: ["I"],
+        tag: "Punkt P(√3, 1) • Przedział",
+        tresc: "Wskaż miary wszystkich kątów należących do przedziału $(-4000^\\circ; -2000^\\circ)$, których ramiona końcowe przechodzą przez punkt $P(\\sqrt{3}, 1)$.",
+        intuition: "Najpierw wyznaczamy kąt podstawowy $\\alpha_0 = 30^\\circ$, a potem rozwiązujemy nierówność $-4000^\\circ < 30^\\circ + 360^\\circ \\cdot k < -2000^\\circ$.",
+        steps: [
+          "Promień wodzący: $r = \\sqrt{(\\sqrt{3})^2 + 1^2} = \\sqrt{4} = 2$.",
+          "W I ćwiartce $\\sin\\alpha_0 = \\frac{1}{2} \\implies \\alpha_0 = 30^\\circ$.",
+          "Nierówność: $-4030^\\circ < 360^\\circ \\cdot k < -2030^\\circ \\implies -11{,}19 < k < -5{,}63$.",
+          "Dla $k \\in \\{-11,-10,-9,-8,-7,-6\\}$ otrzymujemy: $-3930^\\circ, -3570^\\circ, -3210^\\circ, -2850^\\circ, -2490^\\circ, -2130^\\circ$."
+        ],
+        deep: {
+          geometry: "Punkt $P(\\sqrt{3}, 1)$ tworzy z osią $OX$ trójkąt prostokątny o przyprostokątnych $\\sqrt{3}$ i $1$ oraz przeciwprostokątnej $r = 2$ (połowa trójkąta równobocznego).",
+          theorems: "Twierdzenie Pitagorasa $r = \\sqrt{x^2+y^2}$ oraz definicje $\\sin\\alpha = y/r$, $\\cos\\alpha = x/r$.",
+          signs: "Obie współrzędne są dodatnie (I ćwiartka), więc kąt podstawowy to dokładnie $\\alpha_0 = 30^\\circ$.",
+          turns: "Szukamy wszystkich całkowitych $k$ w nierówności $-4000^\\circ < 30^\\circ + 360^\\circ k < -2000^\\circ$ — ujemne $k$ oznaczają obroty zgodne ze wskazówkami zegara.",
+          trap: "Pułapka: pominięcie którejś z liczb całkowitych na krańcach przedziału ($k = -11$ daje $-3930^\\circ$, $k = -6$ daje $-2130^\\circ$).",
+          justifiedSteps: [
+            "Liczymy $r = \\sqrt{3+1} = 2$, skąd $\\sin\\alpha_0 = 1/2$ i $\\cos\\alpha_0 = \\sqrt{3}/2$, czyli $\\alpha_0 = 30^\\circ$.",
+            "Przekształcamy nierówność: $-4030/360 < k < -2030/360 \\Rightarrow -11{,}19 < k < -5{,}63$.",
+            "Podstawiamy całkowite $k \\in \\{-11,-10,-9,-8,-7,-6\\}$ do $30^\\circ + 360^\\circ k$."
+          ]
+        },
+        answer: "−3930°, −3570°, −3210°, −2850°, −2490°, −2130°",
+        quiz: { type: "text", hint: "Wpisz kąt podstawowy α0 w stopniach", checks: ["30"] },
+        ascii: `          y
+          ^        ● P(√3, 1)
+          |      / |
+          | r=2 /  | y = 1
+          |  / 30° |
+----------+--------> x
+          |O x = √3`,
+        canvas: {
+          type: "point",
+          x: Math.sqrt(3),
+          y: 1,
+          label: "P(√3, 1)",
+          deg: 30,
+          rText: "r = 2",
+          caption: "Trójkąt prostokątny dla P(√3, 1): x ≈ 1,73, y = 1, r = 2, α₀ = 30°."
+        }
+      },
+      {
+        id: 5,
+        quadrants: ["I", "II"],
+        tag: "Okresowość i redukcja",
+        tresc: "Oblicz: a) $\\sin 765^\\circ$, b) $\\cos(-780^\\circ)$, c) $\\operatorname{tg} 1230^\\circ$.",
+        intuition: "Odrzucamy pełne obroty $360^\\circ$, pamiętamy że $\\cos(-\\alpha) = \\cos\\alpha$, a w II ćwiartce tangens jest ujemny.",
+        steps: [
+          "<strong>a)</strong> $\\sin 765^\\circ = \\sin(2\\cdot 360^\\circ + 45^\\circ) = \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$.",
+          "<strong>b)</strong> $\\cos(-780^\\circ) = \\cos 780^\\circ = \\cos(2\\cdot 360^\\circ + 60^\\circ) = \\cos 60^\\circ = \\frac{1}{2}$.",
+          "<strong>c)</strong> $\\operatorname{tg} 1230^\\circ = \\operatorname{tg}(3\\cdot 360^\\circ + 150^\\circ) = \\operatorname{tg} 150^\\circ = -\\operatorname{tg} 30^\\circ = -\\frac{\\sqrt{3}}{3}$."
+        ],
+        deep: {
+          geometry: "Po zrzuceniu pełnych obrotów $765^\\circ \\to 45^\\circ$, $-780^\\circ \\to 60^\\circ$, $1230^\\circ \\to 150^\\circ$ (kąt rozwarty w II ćwiartce).",
+          theorems: "Okresowość $\\sin, \\cos, \\operatorname{tg}$ (co $360^\\circ$), parzystość cosinusa $\\cos(-\\alpha)=\\cos\\alpha$ oraz wzór redukcyjny $\\operatorname{tg}(180^\\circ-\\alpha)=-\\operatorname{tg}\\alpha$.",
+          signs: "W I ćwiartce $\\sin 45^\\circ > 0$ i $\\cos 60^\\circ > 0$; w II ćwiartce $\\operatorname{tg} 150^\\circ < 0$.",
+          turns: "Odejmujemy $720^\\circ$ w a) i b) oraz $1080^\\circ$ w c), bo wartości funkcji nie zmieniają się po pełnych obrotach.",
+          trap: "Pułapka: zapomnienie minusa przy $\\operatorname{tg} 150^\\circ$ lub błędne przyjęcie, że $\\sin(-\\alpha) = \\sin\\alpha$ (w zadaniu jest $\\cos(-780^\\circ)$, więc minus znika).",
+          justifiedSteps: [
+            "W a) $765^\\circ - 720^\\circ = 45^\\circ$, a $\\sin 45^\\circ = \\sqrt{2}/2$.",
+            "W b) $\\cos(-780^\\circ) = \\cos 780^\\circ = \\cos(780^\\circ - 720^\\circ) = \\cos 60^\\circ = 1/2$.",
+            "W c) $1230^\\circ - 1080^\\circ = 150^\\circ = 180^\\circ - 30^\\circ$, więc $\\operatorname{tg} 150^\\circ = -\\operatorname{tg} 30^\\circ = -\\sqrt{3}/3$."
+          ]
+        },
+        answer: "a) √2/2, b) 1/2, c) −√3/3",
+        quiz: { type: "text", hint: "Wpisz wartość cos(-780°), np. 1/2 lub 0.5", checks: ["1/2", "0.5", "0,5"] },
+        ascii: `          y
+          ^    / 60° (b)
+ c) 150°  |  /  / 45° (a)
+     \\    |/  /
+------+---+--------> x
+          |O`,
+        canvas: {
+          type: "task3",
+          angles: [
+            { label: "a) 45°", deg: 45, color: "#1d4ed8" },
+            { label: "b) 60°", deg: 60, color: "#15803d" },
+            { label: "c) 150°", deg: 150, color: "#b91c1c" }
+          ],
+          caption: "Kąty zredukowane: 45° (I ćw.), 60° (I ćw.), 150° (II ćw.)."
+        }
+      },
+      {
+        id: 6,
+        quadrants: ["II"],
+        tag: "Przedział ⟨810°, 900°⟩",
+        tresc: "Wyznacz taki kąt $\\alpha$, że $\\sin\\alpha = \\frac{\\sqrt{3}}{2}$ i $\\alpha \\in \\langle 810^\\circ; 900^\\circ \\rangle$. Następnie oblicz $\\operatorname{tg}\\alpha$.",
+        intuition: "Po odjęciu $720^\\circ$ przedział odpowiada II ćwiartce $\\langle 90^\\circ; 180^\\circ \\rangle$. Tam $\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$.",
+        steps: [
+          "Odejmujemy $720^\\circ$ od końców przedziału: $\\langle 90^\\circ; 180^\\circ \\rangle$ (II ćwiartka).",
+          "W II ćwiartce $\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$, więc $\\alpha = 120^\\circ + 720^\\circ = 840^\\circ$.",
+          "$\\operatorname{tg} 840^\\circ = \\operatorname{tg} 120^\\circ = -\\operatorname{tg} 60^\\circ = -\\sqrt{3}$."
+        ],
+        deep: {
+          geometry: "Przedział $\\langle 810^\\circ; 900^\\circ \\rangle$ po cofnięciu o $720^\\circ$ pokrywa się z II ćwiartką $\\langle 90^\\circ; 180^\\circ \\rangle$.",
+          theorems: "Symetria sinusa względem $90^\\circ$: $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$ oraz $\\operatorname{tg}\\alpha = \\sin\\alpha/\\cos\\alpha$.",
+          signs: "W II ćwiartce $\\sin\\alpha > 0$, ale $\\cos\\alpha < 0$, więc $\\operatorname{tg}\\alpha < 0$.",
+          turns: "Odejmujemy $720^\\circ$, aby rozpoznać ćwiartkę, a po znalezieniu $120^\\circ$ dodajemy $720^\\circ$, aby wrócić do $\\langle 810^\\circ; 900^\\circ \\rangle$.",
+          trap: "Pułapka: podanie samego $120^\\circ$ bez powrotu do zadanego przedziału $840^\\circ$ lub zgubienie minusa przy $\\operatorname{tg} 120^\\circ$.",
+          justifiedSteps: [
+            "Przesuwamy przedział o $-720^\\circ$: $\\langle 810^\\circ; 900^\\circ \\rangle \\to \\langle 90^\\circ; 180^\\circ \\rangle$ (II ćwiartka).",
+            "Rozwiązujemy $\\sin\\alpha_0 = \\sqrt{3}/2$ w II ćwiartce: $\\alpha_0 = 180^\\circ - 60^\\circ = 120^\\circ \\Rightarrow \\alpha = 840^\\circ$.",
+            "Liczymy $\\operatorname{tg} 840^\\circ = \\operatorname{tg} 120^\\circ = -\\operatorname{tg} 60^\\circ = -\\sqrt{3}$."
+          ]
+        },
+        answer: "α = 840° (120°), tg α = −√3",
+        quiz: { type: "text", hint: "Wpisz α w przedziale ⟨810°, 900°⟩", checks: ["840"] },
+        ascii: `          y
+  α=120°  ^
+     \\    |
+      \\   | (II ćw.: 90° - 180°)
+       \\  |
+--------+----------> x
+        O |`,
+        canvas: {
+          type: "task6",
+          deg: 120,
+          caption: "II ćwiartka (po odjęciu 720°): α = 840° odpowiada 120°, kąt ostry przy osi OX to 60°."
+        }
+      },
+      {
+        id: 7,
+        quadrants: ["I", "II", "III", "IV"],
+        tag: "Miejsca zerowe sinusa",
+        tresc: "Wyznacz wszystkie liczby całkowite $k \\in (-40; -30)$, dla których sinus kąta $\\alpha = 90^\\circ \\cdot k$ jest równy $0$.",
+        intuition: "Sinus wynosi $0$ na osi $OX$ (dla wielokrotności $180^\\circ$), więc $k$ musi być liczbą parzystą.",
+        steps: [
+          "$\\sin(90^\\circ \\cdot k) = 0 \\iff k$ jest liczbą parzystą.",
+          "Liczby całkowite w $(-40; -30)$: $-39, -38, -37, -36, -35, -34, -33, -32, -31$.",
+          "Parzyste z nich: $-38, -36, -34, -32$."
+        ],
+        deep: {
+          geometry: "Na okręgu jednostkowym $\\sin\\alpha = y/r = 0$ zachodzi tylko na osi $OX$ (dla kątów $0^\\circ, 180^\\circ, 360^\\circ, \\dots$).",
+          theorems: "Warunek zerowania się sinusa: $\\sin\\alpha = 0 \\iff \\alpha = 180^\\circ \\cdot m$ dla $m \\in \\mathbb{Z}$.",
+          signs: "Na osi $OX$ współrzędna $y = 0$, więc znak nie występuje; dla $k$ nieparzystych $\\sin(90^\\circ k) = \\pm 1$.",
+          turns: "Nie trzeba redukować do $\\langle 0^\\circ; 360^\\circ)$, wystarczy sprawdzić podzielność $90^\\circ k$ przez $180^\\circ$, czyli parzystość $k$.",
+          trap: "Pułapka: włączenie końców przedziału otwartego $(-40; -30)$ — liczby $-40$ i $-30$ nie należą do odpowiedzi.",
+          justifiedSteps: [
+            "Przyrównujemy: $90^\\circ \\cdot k = 180^\\circ \\cdot m \\iff k = 2m$ (parzystość $k$).",
+            "Wypisujemy liczby całkowite ściśle pomiędzy $-40$ a $-30$: od $-39$ do $-31$.",
+            "Wybieramy parzyste: $-38, -36, -34, -32$."
+          ]
+        },
+        answer: "k ∈ {−38, −36, −34, −32}",
+        quiz: { type: "text", hint: "Wpisz liczby oddzielone przecinkiem", checks: ["-38", "-36", "-34", "-32"] },
+        ascii: `          y
+          ^
+          | (sin = 1)
+  sin = 0 | sin = 0
+  ●-------+-------●> x
+  k np.   |O  k np.
+ -38, -34 |  -36, -32
+          | (sin = -1)`,
+        canvas: {
+          type: "task7",
+          caption: "Punkty (1, 0) i (−1, 0) na okręgu jednostkowym: sin α = 0 dla k parzystych."
+        }
+      },
+      {
+        id: 8,
+        quadrants: ["II"],
+        tag: "Punkt P(-3, 5) • cos α",
+        tresc: "Końcowe ramię kąta $\\alpha$ przechodzi przez punkt $P(-3, 5)$. Wynika stąd, że $\\cos\\alpha = \\dots$",
+        intuition: "Liczymy $r = \\sqrt{(-3)^2 + 5^2} = \\sqrt{34}$ i podstawiamy do $\\cos\\alpha = \\frac{x}{r}$.",
+        steps: [
+          "$x = -3$, $y = 5$, $r = \\sqrt{(-3)^2 + 5^2} = \\sqrt{34}$.",
+          "$\\cos\\alpha = \\frac{x}{r} = \\frac{-3}{\\sqrt{34}} = -\\frac{3\\sqrt{34}}{34}$."
+        ],
+        deep: {
+          geometry: "Punkt $P(-3, 5)$ leży w II ćwiartce; odcinek $OP$ ma długość $r = \\sqrt{34}$ z twierdzenia Pitagorasa.",
+          theorems: "Definicja cosinusa dowolnego kąta: $\\cos\\alpha = \\frac{x}{r}$, gdzie $r = \\sqrt{x^2+y^2} > 0$.",
+          signs: "Skoro $x = -3 < 0$ (II ćwiartka), to $\\cos\\alpha < 0$.",
+          turns: "Tu nie ma pełnych obrotów do odjęcia — kąt jest zadany przez współrzędne punktu na ramieniu końcowym.",
+          trap: "Pułapka: brak usuwania niewymierności z mianownika (mnożymy licznik i mianownik przez $\\sqrt{34}$) albo zgubienie minusa przy $x = -3$.",
+          justifiedSteps: [
+            "Liczymy $r = \\sqrt{(-3)^2 + 5^2} = \\sqrt{9 + 25} = \\sqrt{34}$.",
+            "Podstawiamy do wzoru: $\\cos\\alpha = -3/\\sqrt{34}$.",
+            "Usuwamy niewymierność: $(-3\\sqrt{34})/(\\sqrt{34}\\cdot\\sqrt{34}) = -3\\sqrt{34}/34$."
+          ]
+        },
+        answer: "Odpowiedź: B (−3√34 / 34)",
+        quiz: { type: "choice", options: ["A", "B", "C", "D"], correct: "B" },
+        ascii: `          y
+ ● P(-3,5)^
+ |\\       |
+ | \\ r=√34|
+5|  \\     |
+ |   \\    |
+-+----+---+--------> x
+ | x=-3   O`,
+        canvas: {
+          type: "point",
+          x: -3,
+          y: 5,
+          label: "P(-3, 5)",
+          deg: Math.atan2(5, -3) * 180 / Math.PI,
+          rText: "r = √34",
+          caption: "P(-3, 5) w II ćwiartce: r = √34, cos α = −3/√34 = −3√34/34."
+        }
+      },
+      {
+        id: 9,
+        quadrants: ["II"],
+        tag: "Punkt P(-11, 2) • 4 funkcje",
+        tresc: "Oblicz wartości funkcji trygonometrycznych kąta, którego końcowe ramię przechodzi przez punkt $P(-11, 2)$.",
+        intuition: "Najpierw $r = \\sqrt{(-11)^2 + 2^2} = 5\\sqrt{5}$, potem cztery definicje z usunięciem niewymierności.",
+        steps: [
+          "$r = \\sqrt{121 + 4} = \\sqrt{125} = 5\\sqrt{5}$.",
+          "$\\sin\\alpha = \\frac{2}{5\\sqrt{5}} = \\frac{2\\sqrt{5}}{25}$, $\\cos\\alpha = \\frac{-11}{5\\sqrt{5}} = -\\frac{11\\sqrt{5}}{25}$.",
+          "$\\operatorname{tg}\\alpha = -\\frac{2}{11}$, $\\operatorname{ctg}\\alpha = -\\frac{11}{2}$."
+        ],
+        deep: {
+          geometry: "Punkt $P(-11, 2)$ leży w II ćwiartce bardzo blisko ujemnej półosi $OX$; $r = \\sqrt{125} = 5\\sqrt{5}$.",
+          theorems: "Twierdzenie Pitagorasa oraz definicje $\\sin=y/r$, $\\cos=x/r$, $\\operatorname{tg}=y/x$, $\\operatorname{ctg}=x/y$.",
+          signs: "W II ćwiartce $x < 0$ i $y > 0$, więc $\\sin\\alpha > 0$, a $\\cos\\alpha, \\operatorname{tg}\\alpha, \\operatorname{ctg}\\alpha < 0$.",
+          turns: "Upraszczamy pierwiastek $\\sqrt{125} = \\sqrt{25\\cdot 5} = 5\\sqrt{5}$, a w $\\sin$ i $\\cos$ mnożymy przez $\\sqrt{5}/\\sqrt{5}$.",
+          trap: "Pułapka: zostawienie $\\sqrt{125}$ bez wyłączenia czynnika przed znak pierwiastka albo błędne odwrócenie ułamka w $\\operatorname{ctg}\\alpha$.",
+          justifiedSteps: [
+            "Liczymy $r = \\sqrt{(-11)^2 + 2^2} = \\sqrt{125} = 5\\sqrt{5}$.",
+            "Wyznaczamy $\\sin\\alpha = 2/(5\\sqrt{5}) = 2\\sqrt{5}/25$ oraz $\\cos\\alpha = -11/(5\\sqrt{5}) = -11\\sqrt{5}/25$.",
+            "Wyznaczamy $\\operatorname{tg}\\alpha = 2/(-11) = -2/11$ oraz $\\operatorname{ctg}\\alpha = (-11)/2 = -11/2$."
+          ]
+        },
+        answer: "sin=2√5/25, cos=−11√5/25, tg=−2/11, ctg=−11/2",
+        quiz: { type: "text", hint: "Wpisz tg α, np. -2/11", checks: ["-2/11", "−2/11"] },
+        ascii: `          y
+          ^
+● P(-11,2)|
+ \\        |
+  \\r=5√5  | y = 2
+   \\      |
+----+-----+--------> x
+   x=-11  O`,
+        canvas: {
+          type: "point",
+          x: -11,
+          y: 2,
+          label: "P(-11, 2)",
+          deg: Math.atan2(2, -11) * 180 / Math.PI,
+          rText: "r = 5√5",
+          caption: "P(-11, 2) w II ćwiartce: r = 5√5, sin i cos dodatnie/ujemne zgodnie ze znakami x, y."
+        }
+      },
+      {
+        id: 10,
+        quadrants: ["II", "III", "IV"],
+        tag: "Wyrażenie trygonometryczne",
+        tresc: "Oblicz $\\frac{\\sin 120^\\circ}{\\operatorname{tg} 300^\\circ} + \\cos^2 225^\\circ$.",
+        intuition: "Sprowadzamy każdy kąt do kąta ostrego względem osi $OX$ i pilnujemy znaków w ćwiartkach.",
+        steps: [
+          "$\\sin 120^\\circ = \\frac{\\sqrt{3}}{2}$, $\\operatorname{tg} 300^\\circ = -\\sqrt{3}$, $\\cos 225^\\circ = -\\frac{\\sqrt{2}}{2} \\implies \\cos^2 225^\\circ = \\frac{1}{2}$.",
+          "$\\frac{\\frac{\\sqrt{3}}{2}}{-\\sqrt{3}} + \\frac{1}{2} = -\\frac{1}{2} + \\frac{1}{2} = 0$."
+        ],
+        deep: {
+          geometry: "Trzy kąty leżą w trzech różnych ćwiartkach: $120^\\circ$ (II), $225^\\circ$ (III), $300^\\circ$ (IV).",
+          theorems: "Wzory redukcyjne dla $180^\\circ$ i $360^\\circ$ oraz własność potęgowania $(-a)^2 = a^2$.",
+          signs: "$\sin 120^\circ > 0$, $\operatorname{tg} 300^\circ < 0$ (więc iloraz jest ujemny: $-1/2$), a $\cos^2 225^\circ > 0$ (kwadrat zawsze nieujemny).",
+          turns: "Nie ma tu pełnych obrotów powyżej $360^\\circ$, stosujemy bezpośrednio redukcję do kątów ostrych $60^\\circ, 60^\\circ, 45^\\circ$.",
+          trap: "Pułapka: zgubienie minusa w $\\operatorname{tg} 300^\\circ$ (wtedy wyszłoby $1$, a nie $0$).",
+          justifiedSteps: [
+            "$\\sin 120^\\circ = \\sin(180^\\circ-60^\\circ) = \\sqrt{3}/2$.",
+            "$\\operatorname{tg} 300^\\circ = \\operatorname{tg}(360^\\circ-60^\\circ) = -\\sqrt{3}$, więc ułamek wynosi $(\\sqrt{3}/2)/(-\\sqrt{3}) = -1/2$.",
+            "$\\cos 225^\\circ = -\\sqrt{2}/2 \\Rightarrow \\cos^2 225^\\circ = 2/4 = 1/2$, a suma $-1/2 + 1/2 = 0$."
+          ]
+        },
+        answer: "Odpowiedź: 0",
+        quiz: { type: "text", hint: "Wpisz wynik liczbowy", checks: ["0"] },
+        ascii: `          y
+  120°    ^
+     \\    |
+      \\   |
+-------+--+--------> x
+      /   |O  \\
+  225°    |    \\ 300°`,
+        canvas: {
+          type: "task3",
+          angles: [
+            { label: "120°", deg: 120, color: "#1d4ed8" },
+            { label: "225°", deg: 225, color: "#6d28d9" },
+            { label: "300°", deg: 300, color: "#b91c1c" }
+          ],
+          caption: "Składowe wyrażenia: 120° (II ćw.), 225° (III ćw.), 300° (IV ćw.)."
+        }
+      },
+      {
+        id: 11,
+        quadrants: ["I", "II", "III", "IV"],
+        tag: "Tożsamość trygonometryczna",
+        tresc: "Udowodnij tożsamość $\\frac{\\cos(-\\alpha)}{\\sin(90^\\circ + \\alpha)} = \\frac{\\operatorname{tg}(270^\\circ - \\alpha)}{\\operatorname{tg}(90^\\circ - \\alpha)}$.",
+        intuition: "Liczymy osobno lewą i prawą stronę ze wzorów redukcyjnych — obie są równe $1$.",
+        steps: [
+          "<strong>Lewa strona:</strong> $L = \\frac{\\cos(-\\alpha)}{\\sin(90^\\circ + \\alpha)} = \\frac{\\cos\\alpha}{\\cos\\alpha} = 1$.",
+          "<strong>Prawa strona:</strong> $P = \\frac{\\operatorname{tg}(270^\\circ - \\alpha)}{\\operatorname{tg}(90^\\circ - \\alpha)} = \\frac{\\operatorname{ctg}\\alpha}{\\operatorname{ctg}\\alpha} = 1$.",
+          "Ponieważ $L = P = 1$, tożsamość jest prawdziwa."
+        ],
+        deep: {
+          geometry: "Dla małego kąta ostrego $\\alpha$ punkty $90^\\circ-\\alpha$ (I), $90^\\circ+\\alpha$ (II), $270^\\circ-\\alpha$ (III) i $-\\alpha$ (IV) ilustrują symetrie względem osi.",
+          theorems: "Parzystość cosinusa oraz wzory redukcyjne z kofunkcjami przy $90^\\circ$ i $270^\\circ$ ($\\sin \\leftrightarrow \\cos$, $\\operatorname{tg} \\leftrightarrow \\operatorname{ctg}$).",
+          signs: "W II ćwiartce $\\sin(90^\\circ+\\alpha) = +\\cos\\alpha$; w III ćwiartce $\\operatorname{tg}(270^\\circ-\\alpha) = +\\operatorname{ctg}\\alpha$; w I ćwiartce $\\operatorname{tg}(90^\\circ-\\alpha) = +\\operatorname{ctg}\\alpha$.",
+          turns: "Nie operujemy tu wielokrotnościami $360^\\circ$, tylko przesunięciami o $90^\\circ$ i $270^\\circ$.",
+          trap: "Pułapka: zapomnienie o założeniach (mianowniki muszą być różne od zera, czyli $\\cos\\alpha \\neq 0$ i $\\operatorname{ctg}\\alpha \\neq 0$).",
+          justifiedSteps: [
+            "Przekształcamy licznik i mianownik lewej strony: $\\cos(-\\alpha)=\\cos\\alpha$ oraz $\\sin(90^\\circ+\\alpha)=\\cos\\alpha \\Rightarrow L = 1$.",
+            "Przekształcamy prawą stronę: $\\operatorname{tg}(270^\\circ-\\alpha)=\\operatorname{ctg}\\alpha$ oraz $\\operatorname{tg}(90^\\circ-\\alpha)=\\operatorname{ctg}\\alpha \\Rightarrow P = 1$.",
+            "Porównujemy strony: $L = P = 1$, co dowodzi tożsamości."
+          ]
+        },
+        answer: "L = P = 1 (udowodniono)",
+        quiz: { type: "text", hint: "Jaką wartość mają obie strony tożsamości?", checks: ["1"] },
+        ascii: `          y
+  90°+α   ^   90°-α
+     \\    |    /
+      \\   |   /
+-------+--+--+-----> x
+      /   |O  \\
+ 270°-α   |    \\ -α`,
+        canvas: {
+          type: "task11",
+          caption: "Położenie kątów ze wzorów redukcyjnych dla przykładowego kąta ostrego α = 25°."
+        }
+      },
+      {
+        id: 12,
+        quadrants: ["I"],
+        tag: "Przecięcie prostych • P(2, 1+√3)",
+        tresc: "Punkt $P$, w którym przecinają się wykresy $f(x) = [\\sin(-1050^\\circ)]x + 2\\cos 750^\\circ$ i $g(x) = [\\cos(-330^\\circ)]x + \\sin 1170^\\circ$, leży na końcowym ramieniu kąta $\\alpha$. Oblicz $\\operatorname{tg}\\alpha$.",
+        intuition: "Upraszczamy współczynniki, przyrównujemy $f(x_0) = g(x_0)$, liczymy $y_0$ i $\\operatorname{tg}\\alpha = \\frac{y_0}{x_0}$.",
+        steps: [
+          "$\\sin(-1050^\\circ) = \\frac{1}{2}$, $2\\cos 750^\\circ = \\sqrt{3}$, $\\cos(-330^\\circ) = \\frac{\\sqrt{3}}{2}$, $\\sin 1170^\\circ = 1$.",
+          "Równanie: $\\frac{1}{2}x_0 + \\sqrt{3} = \\frac{\\sqrt{3}}{2}x_0 + 1 \\implies x_0 = 2$.",
+          "$y_0 = \\frac{1}{2}\\cdot 2 + \\sqrt{3} = 1 + \\sqrt{3}$.",
+          "$\\operatorname{tg}\\alpha = \\frac{y_0}{x_0} = \\frac{1 + \\sqrt{3}}{2}$."
+        ],
+        deep: {
+          geometry: "Dwie funkcje liniowe przecinają się w $P(2, 1+\\sqrt{3})$ w I ćwiartce; nachylenie półprostej $OP$ względem osi $OX$ to $\\operatorname{tg}\\alpha = y_0/x_0$.",
+          theorems: "Okresowość funkcji trygonometrycznych, warunek przecięcia wykresów $f(x_0)=g(x_0)$ oraz definicja $\\operatorname{tg}\\alpha = y/x$.",
+          signs: "Oba współczynniki $x_0 = 2 > 0$ i $y_0 = 1+\\sqrt{3} > 0$, więc $\\operatorname{tg}\\alpha > 0$.",
+          turns: "Redukujemy wszystkie cztery kąty do $\\langle 0^\\circ; 360^\\circ)$: $-1050^\\circ+1080^\\circ=30^\\circ$, $750^\\circ-720^\\circ=30^\\circ$, $-330^\\circ+360^\\circ=30^\\circ$, $1170^\\circ-1080^\\circ=90^\\circ$.",
+          trap: "Pułapka: błędy rachunkowe przy dzieleniu przez $(\\sqrt{3}-1)/2$ podczas wyznaczania $x_0 = 2$.",
+          justifiedSteps: [
+            "Obliczamy współczynniki: $f(x) = \\frac{1}{2}x + \\sqrt{3}$ oraz $g(x) = \\frac{\\sqrt{3}}{2}x + 1$.",
+            "Przyrównujemy $f(x_0)=g(x_0)$: $\\sqrt{3}-1 = x_0\\frac{\\sqrt{3}-1}{2} \\Rightarrow x_0 = 2$.",
+            "Liczymy $y_0 = \\frac{1}{2}\\cdot 2 + \\sqrt{3} = 1+\\sqrt{3}$, więc $\\operatorname{tg}\\alpha = (1+\\sqrt{3})/2$."
+          ]
+        },
+        answer: "tg α = (1 + √3) / 2",
+        quiz: { type: "text", hint: "Wpisz x₀ punktu przecięcia P(x₀, y₀)", checks: ["2"] },
+        ascii: `          y
+          ^       ● P(2, 1+√3)
+          |     / |
+          |   /   | y = 1 + √3
+          | / α   |
+----------+-------+--> x
+          |O  x=2`,
+        canvas: {
+          type: "task12",
+          caption: "Proste f(x) i g(x) przecinają się w P(2, 1+√3); tg α = (1 + √3) / 2."
+        }
+      }
+    ];
+
+    const STORAGE_KEY = "trygonometria_grupa_a_done_v1";
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let state = {
+      search: "",
+      quad: "all",
+      quizMode: false,
+      gridOn: true,
+      triangleOn: true,
+      linesOn: true,
+      deepOpen: {},
+      justifiedOpen: {},
+      animProgress: {}
+    };
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+      renderNav();
+    }
+
+    function updateProgress() {
+      const count = doneSet.size;
+      document.getElementById("progressFill").style.width = `${(count / TASKS.length) * 100}%`;
+      document.getElementById("progressText").textContent = `${count} / ${TASKS.length}`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("navList");
+      nav.innerHTML = `<a class="nav-item" href="#sciagawka"><span>📘 Ściągawka na start</span></a>`;
+      TASKS.forEach(t => {
+        const isDone = doneSet.has(t.id);
+        const a = document.createElement("a");
+        a.className = `nav-item ${isDone ? "done" : ""}`;
+        a.href = `#zadanie-${t.id}`;
+        a.innerHTML = `<span>Zadanie ${t.id}</span><span class="nav-check">${isDone ? "✓" : ""}</span>`;
+        nav.appendChild(a);
+      });
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("tasksContainer");
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = TASKS.filter(t => {
+        const matchQuad = state.quad === "all" || t.quadrants.includes(state.quad);
+        const textBlob = `${t.id} ${t.tresc} ${t.tag} ${t.answer} ${t.steps.join(" ")}`.toLowerCase();
+        const matchSearch = !q || textBlob.includes(q);
+        return matchQuad && matchSearch;
+      });
+
+      document.getElementById("emptyState").classList.toggle("hidden", filtered.length > 0);
+      container.innerHTML = "";
+
+      filtered.forEach(t => {
+        const isDone = doneSet.has(t.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.id = `zadanie-${t.id}`;
+
+        const quizHtml = t.quiz.type === "choice"
+          ? `<div class="quiz-options">
+               ${t.quiz.options.map(opt => `<button class="btn btn-sm quiz-opt" data-id="${t.id}" data-val="${opt}">${opt}</button>`).join("")}
+             </div>`
+          : `<div class="quiz-options">
+               <input class="quiz-input" id="quiz-input-${t.id}" type="text" placeholder="${t.quiz.hint}" />
+               <button class="btn btn-sm btn-check-text" data-id="${t.id}">Sprawdź</button>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="task-head">
+            <div class="task-title-wrap">
+              <span class="task-num">Zadanie ${t.id}</span>
+              <h2 class="task-title">Układ współrzędnych i wyjaśnienie</h2>
+              <span class="tag">${t.tag}</span>
+            </div>
+            <div class="task-actions">
+              <button class="btn btn-sm toggle-done ${isDone ? "active" : ""}" data-id="${t.id}">
+                ${isDone ? "✓ Ukończone" : "Zapisz jako ukończone"}
+              </button>
+            </div>
+          </div>
+
+          <div class="tresc"><strong>Treść:</strong> ${t.tresc}</div>
+
+          <div class="visual-panel">
+            <div class="visual-toolbar">
+              <div class="visual-toolbar-left">
+                <button class="btn btn-sm btn-unwind" data-id="${t.id}">↻ Odwiń obroty 360°</button>
+                <button class="btn btn-sm btn-grid active" data-id="${t.id}"># Kratki</button>
+                <button class="btn btn-sm btn-tri active" data-id="${t.id}">△ Trójkąt / Proste</button>
+              </div>
+              <div class="visual-toolbar-right">
+                <button class="btn btn-sm btn-ascii" data-id="${t.id}">📄 Widok ASCII</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas class="grid-canvas" id="canvas-${t.id}" width="760" height="310"></canvas>
+            </div>
+            <pre class="ascii-box hidden" id="ascii-${t.id}">${t.ascii}</pre>
+            <div class="canvas-caption">
+              <span>${t.canvas.caption}</span>
+              <span>Skala: kratki co 1 jedn. / łuki kątów</span>
+            </div>
+          </div>
+
+          <div class="quiz-box ${state.quizMode ? "" : "hidden"}" id="quiz-${t.id}">
+            <strong>🧪 Sprawdź się:</strong>
+            ${quizHtml}
+            <div class="quiz-feedback" id="feedback-${t.id}"></div>
+          </div>
+
+          <div class="solution-wrap ${state.quizMode ? "hidden" : ""}" id="solution-${t.id}">
+            <div class="intuition"><strong>Co robimy i skąd to wynika:</strong> ${t.intuition}</div>
+            <ol class="steps">${t.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+
+            <div class="deep-panel ${state.deepOpen[t.id] ? "" : "hidden"}" id="deep-${t.id}">
+              <div class="deep-head">
+                <h3>🔎 Głębokie omówienie: Co i skąd wynika?</h3>
+                <button class="btn btn-sm btn-justified" data-id="${t.id}">
+                  ${state.justifiedOpen[t.id] ? "Ukryj kroki z uzasadnieniem" : "Pokaż krok po kroku z uzasadnieniem"}
+                </button>
+              </div>
+              <div class="deep-grid">
+                <div class="deep-box"><b>Intuicja geometryczna</b>${t.deep.geometry}</div>
+                <div class="deep-box"><b>Użyte własności i twierdzenia</b>${t.deep.theorems}</div>
+                <div class="deep-box"><b>Znaki w ćwiartkach</b>${t.deep.signs}</div>
+                <div class="deep-box"><b>Pełne obroty $360^\circ \cdot k$</b>${t.deep.turns}</div>
+              </div>
+              <div class="trap-box"><b>⚠️ Pułapka egzaminacyjna:</b> ${t.deep.trap}</div>
+              <div class="${state.justifiedOpen[t.id] ? "" : "hidden"}" id="justified-${t.id}">
+                <strong>Krok po kroku z uzasadnieniem:</strong>
+                <ol class="justified-steps">${t.deep.justifiedSteps.map(js => `<li>${js}</li>`).join("")}</ol>
+              </div>
+            </div>
+
+            <div class="answer-row">
+              <span class="answer-badge">✅ ${t.answer}</span>
+              <div class="task-actions">
+                <button class="btn btn-sm btn-deep" data-id="${t.id}">
+                  ${state.deepOpen[t.id] ? "Ukryj głębokie omówienie" : "Pokaż / Ukryj głębokie omówienie"}
+                </button>
+                <button class="btn btn-sm btn-toggle-sol" data-id="${t.id}">Ukryj / pokaż kroki</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+        drawTaskCanvas(t);
+      });
+
+      bindTaskEvents();
+      typesetMath();
+    }
+
+    function drawGrid(ctx, w, h, ox, oy, step) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      if (state.gridOn) {
+        ctx.strokeStyle = "#e8eef5";
+        ctx.lineWidth = 1;
+        for (let x = ox % step; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = oy % step; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      }
+
+      // Quadrant tint for I quadrant
+      ctx.fillStyle = "rgba(22, 163, 74, 0.05)";
+      ctx.fillRect(ox, 0, w - ox, oy);
+
+      // Axes
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.fillText("x", w - 18, oy - 8);
+      ctx.fillText("y", ox + 8, 18);
+      ctx.fillText("O", ox - 16, oy + 16);
+    }
+
+    function drawRay(ctx, ox, oy, deg, len, color, width = 2.6, dashed = false) {
+      const rad = (deg * Math.PI) / 180;
+      const x2 = ox + Math.cos(rad) * len;
+      const y2 = oy - Math.sin(rad) * len;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.restore();
+      return { x2, y2 };
+    }
+
+    function drawTaskCanvas(task) {
+      const canvas = document.getElementById(`canvas-${task.id}`);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const ox = w * 0.5;
+      const oy = h * 0.54;
+      const step = 36;
+      const anim = state.animProgress[task.id] ?? 1;
+
+      drawGrid(ctx, w, h, ox, oy, step);
+      const c = task.canvas;
+
+      if (c.type === "task1") {
+        drawRay(ctx, ox, oy, 40 * anim, 145, "#1d4ed8", 3);
+        drawRay(ctx, ox, oy, 0, 145, "#dc2626", 2.5, true);
+        ctx.fillStyle = "#1d4ed8";
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.fillText("α = 40° (oraz A, B, D)", ox + 102, oy - 78);
+        ctx.fillStyle = "#dc2626";
+        ctx.fillText("C: 1440° = 0° (nie pokrywa się)", ox + 16, oy + 22);
+      } else if (c.type === "task2" || c.type === "task3") {
+        c.angles.forEach(a => {
+          const p = drawRay(ctx, ox, oy, a.deg * anim, 128, a.color, a.highlight ? 3.5 : 2.2);
+          ctx.fillStyle = a.color;
+          ctx.font = "700 12px Inter, sans-serif";
+          ctx.fillText(a.label, p.x2 + (p.x2 >= ox ? 6 : -68), p.y2 + (p.y2 <= oy ? -6 : 16));
+        });
+      } else if (c.type === "point") {
+        const scale = task.id === 9 ? 24 : 38;
+        const px = ox + c.x * scale;
+        const py = oy - c.y * scale;
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+
+        if (state.triangleOn) {
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, oy); ctx.lineTo(ox, oy); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.fillText(`${c.label}, ${c.rText}`, px + (c.x >= 0 ? 10 : -118), py - 10);
+      } else if (c.type === "task6") {
+        ctx.fillStyle = "rgba(245, 158, 11, 0.14)";
+        ctx.fillRect(0, 0, ox, oy);
+        drawRay(ctx, ox, oy, 120 * anim, 132, "#b45309", 3);
+        ctx.fillStyle = "#92400e";
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.fillText("II ćw. (810°–900°): α = 840° (120°)", 20, 32);
+      } else if (c.type === "task7") {
+        const R = 95;
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ox, oy, R, 0, Math.PI * 2); ctx.stroke();
+        [ox - R, ox + R].forEach((xPos, idx) => {
+          ctx.fillStyle = "#15803d";
+          ctx.beginPath(); ctx.arc(xPos, oy, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(idx === 0 ? "sin=0 (k: -38,-34)" : "sin=0 (k: -36,-32)", xPos - 55, oy - 14);
+        });
+      } else if (c.type === "task11") {
+        const alpha = 24;
+        const rays = [
+          { deg: 90 - alpha, label: "90°−α (I)", color: "#15803d" },
+          { deg: 90 + alpha, label: "90°+α (II)", color: "#1d4ed8" },
+          { deg: 270 - alpha, label: "270°−α (III)", color: "#6d28d9" },
+          { deg: -alpha, label: "−α (IV)", color: "#b91c1c" }
+        ];
+        rays.forEach(r => {
+          const p = drawRay(ctx, ox, oy, r.deg * anim, 118, r.color, 2.3);
+          ctx.fillStyle = r.color;
+          ctx.font = "700 12px Inter, sans-serif";
+          ctx.fillText(r.label, p.x2 + (p.x2 >= ox ? 6 : -78), p.y2 + (p.y2 <= oy ? -6 : 16));
+        });
+      } else if (c.type === "task12") {
+        const s = 54;
+        const px = ox + 2 * s;
+        const py = oy - (1 + Math.sqrt(3)) * s;
+        if (state.triangleOn) {
+          ctx.strokeStyle = "#15803d";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ox - 2.5 * s, oy - (0.5 * (-2.5) + Math.sqrt(3)) * s);
+          ctx.lineTo(ox + 3.5 * s, oy - (0.5 * 3.5 + Math.sqrt(3)) * s);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#6d28d9";
+          ctx.beginPath();
+          ctx.moveTo(ox - 1.5 * s, oy - ((Math.sqrt(3) / 2) * (-1.5) + 1) * s);
+          ctx.lineTo(ox + 3.2 * s, oy - ((Math.sqrt(3) / 2) * 3.2 + 1) * s);
+          ctx.stroke();
+        }
+        drawRay(ctx, ox, oy, Math.atan2(1 + Math.sqrt(3), 2) * 180 / Math.PI * anim, Math.hypot(2 * s, (1 + Math.sqrt(3)) * s), "#1d4ed8", 3);
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 12px Inter, sans-serif";
+        ctx.fillText("P(2, 1+√3) • tg α = (1+√3)/2", px + 10, py - 8);
+      }
+    }
+
+    function bindTaskEvents() {
+      document.querySelectorAll(".toggle-done").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+          saveDone();
+          renderTasks();
+        });
+      });
+
+      document.querySelectorAll(".btn-unwind").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const task = TASKS.find(t => t.id === id);
+          let start = performance.now();
+          state.animProgress[id] = 0;
+          const stepAnim = (now) => {
+            const p = Math.min(1, (now - start) / 700);
+            state.animProgress[id] = p;
+            drawTaskCanvas(task);
+            if (p < 1) requestAnimationFrame(stepAnim);
+          };
+          requestAnimationFrame(stepAnim);
+        });
+      });
+
+      document.querySelectorAll(".btn-grid").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gridOn = !state.gridOn;
+          document.querySelectorAll(".btn-grid").forEach(b => b.classList.toggle("active", state.gridOn));
+          TASKS.forEach(drawTaskCanvas);
+        });
+      });
+
+      document.querySelectorAll(".btn-tri").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.triangleOn = !state.triangleOn;
+          document.querySelectorAll(".btn-tri").forEach(b => b.classList.toggle("active", state.triangleOn));
+          TASKS.forEach(drawTaskCanvas);
+        });
+      });
+
+      document.querySelectorAll(".btn-ascii").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const asciiEl = document.getElementById(`ascii-${id}`);
+          const canvasFrame = document.getElementById(`canvas-${id}`).parentElement;
+          const showingAscii = !asciiEl.classList.contains("hidden");
+          asciiEl.classList.toggle("hidden", showingAscii);
+          canvasFrame.classList.toggle("hidden", !showingAscii);
+          btn.classList.toggle("active", !showingAscii);
+        });
+      });
+
+      document.querySelectorAll(".btn-toggle-sol").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const ol = document.querySelector(`#solution-${id} .steps`);
+          ol.classList.toggle("hidden");
+        });
+      });
+
+      document.querySelectorAll(".btn-deep").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          state.deepOpen[id] = !state.deepOpen[id];
+          const panel = document.getElementById(`deep-${id}`);
+          panel.classList.toggle("hidden", !state.deepOpen[id]);
+          btn.textContent = state.deepOpen[id] ? "Ukryj głębokie omówienie" : "Pokaż / Ukryj głębokie omówienie";
+          typesetMath();
+        });
+      });
+
+      document.querySelectorAll(".btn-justified").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          state.justifiedOpen[id] = !state.justifiedOpen[id];
+          const box = document.getElementById(`justified-${id}`);
+          box.classList.toggle("hidden", !state.justifiedOpen[id]);
+          btn.textContent = state.justifiedOpen[id] ? "Ukryj kroki z uzasadnieniem" : "Pokaż krok po kroku z uzasadnieniem";
+          typesetMath();
+        });
+      });
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const task = TASKS.find(t => t.id === id);
+          const fb = document.getElementById(`feedback-${id}`);
+          if (btn.dataset.val === task.quiz.correct) {
+            fb.className = "quiz-feedback ok";
+            fb.textContent = `Brawo! Poprawna odpowiedź: ${task.quiz.correct}.`;
+            doneSet.add(id);
+            saveDone();
+          } else {
+            fb.className = "quiz-feedback bad";
+            fb.textContent = "Nie tym razem — spróbuj odwinąć obroty 360° albo wróć do trybu nauki.";
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-check-text").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const task = TASKS.find(t => t.id === id);
+          const input = document.getElementById(`quiz-input-${id}`);
+          const fb = document.getElementById(`feedback-${id}`);
+          const val = input.value.trim().toLowerCase().replace(/\s+/g, "");
+          const ok = task.quiz.checks.some(chk => val.includes(chk.toLowerCase().replace(/\s+/g, "")));
+          if (ok) {
+            fb.className = "quiz-feedback ok";
+            fb.textContent = `Świetnie! ${task.answer}`;
+            doneSet.add(id);
+            saveDone();
+          } else {
+            fb.className = "quiz-feedback bad";
+            fb.textContent = `Sprawdź jeszcze raz (${task.quiz.hint}).`;
+          }
+        });
+      });
+    }
+
+    function typesetMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Global UI listeners
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderTasks();
+    });
+
+    document.querySelectorAll("#quadrantFilters .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        state.quad = pill.dataset.quad;
+        document.querySelectorAll("#quadrantFilters .pill").forEach(p => p.classList.toggle("active", p === pill));
+        renderTasks();
+      });
+    });
+
+    document.getElementById("studyModeBtn").addEventListener("click", () => {
+      state.quizMode = false;
+      document.getElementById("studyModeBtn").classList.add("active");
+      document.getElementById("quizModeBtn").classList.remove("quiz-active");
+      renderTasks();
+    });
+
+    document.getElementById("quizModeBtn").addEventListener("click", () => {
+      state.quizMode = true;
+      document.getElementById("quizModeBtn").classList.add("quiz-active");
+      document.getElementById("studyModeBtn").classList.remove("active");
+      renderTasks();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      state.quizMode = false;
+      TASKS.forEach(t => {
+        state.deepOpen[t.id] = true;
+        state.justifiedOpen[t.id] = true;
+      });
+      document.getElementById("studyModeBtn").classList.add("active");
+      document.getElementById("quizModeBtn").classList.remove("quiz-active");
+      renderTasks();
+      document.querySelectorAll(".steps").forEach(ol => ol.classList.remove("hidden"));
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      doneSet.clear();
+      saveDone();
+      renderTasks();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateProgress();
+      renderNav();
+      renderTasks();
+      setTimeout(typesetMath, 120);
+    });
+  </script>
+</body>
+</html>

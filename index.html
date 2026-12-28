@@ -715,6 +715,33 @@
     html.dark input, html.dark textarea, html.dark select { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
     html.dark .katex { color: var(--ink); }
 
+    /* Floating tiger tutor */
+    .tiger-tutor { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+    .tiger-tutor button, .tiger-tutor .tutor-panel { pointer-events: auto; }
+    .tutor-panel { position:relative; width: min(360px, calc(100vw - 28px)); max-height: min(58vh, 480px); overflow: auto; border: 1px solid var(--line); border-radius: 20px; padding: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 50px rgba(15,23,42,.24); transform-origin: bottom right; animation: tutor-pop .18s ease-out; }
+    .tutor-panel::after { content:""; position:absolute; right:34px; bottom:-10px; width:18px; height:18px; background:var(--surface); border-right:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg); }
+    .tutor-panel-head strong { color:#2563eb; }
+    .tutor-panel[hidden] { display: none; }
+    .tutor-panel-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+    .tutor-panel-head strong { font-size: .98rem; }
+    .tutor-step { line-height:1.55; font-size:.94rem; }
+    .tutor-controls { display:flex; gap:8px; margin-top:12px; }
+    .tutor-controls .btn { flex:1; justify-content:center; }
+    .tutor-launch { width:148px; height:178px; border:0; padding:0; background:transparent; cursor:pointer; filter: drop-shadow(0 8px 10px rgba(15,23,42,.22)); animation: tiger-float 2.8s ease-in-out infinite; }
+    .tutor-launch img { width:100%; height:100%; object-fit:contain; object-position:bottom; }
+    .tutor-launch:focus-visible { outline:3px solid #3b82f6; outline-offset:3px; border-radius:18px; }
+    .tutor-hint { background:#1d4ed8; color:white; padding:7px 11px; border-radius:14px 14px 4px 14px; font-size:.78rem; font-weight:700; box-shadow:0 5px 16px rgba(29,78,216,.25); }
+    html.dark .tutor-panel { background:#111c2e; border-color:#334155; color:#e5edf8; }
+    @keyframes tiger-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
+    @keyframes tutor-pop { from { opacity:0; transform:scale(.94) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    @media (max-width: 480px) {
+      .tutor-launch { width:108px; height:132px; }
+      .tutor-panel { width:min(330px, calc(100vw - 24px)); max-height:52vh; padding:12px; }
+      .tutor-step { font-size:.88rem; }
+      .tutor-hint { font-size:.72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tutor-launch, .tutor-panel { animation:none; } }
+
   </style>
 </head>
 <body>
@@ -816,6 +843,24 @@
       </div>
     </main>
   </div>
+
+  <aside class="tiger-tutor" aria-label="Tygrysi korepetytor">
+    <div class="tutor-panel" id="tutorPanel" hidden aria-live="polite">
+      <div class="tutor-panel-head">
+        <strong>🐯 Profesor Tygrys – wyjaśnię Ci zadanie</strong>
+        <button class="btn btn-sm" id="tutorClose" type="button" aria-label="Zamknij wyjaśnienie">✕</button>
+      </div>
+      <div class="tutor-step" id="tutorStep">Wybierz zadanie, a przejdziemy przez nie razem.</div>
+      <div class="tutor-controls">
+        <button class="btn btn-sm" id="tutorPrev" type="button">← Wstecz</button>
+        <button class="btn btn-sm active" id="tutorNext" type="button">Dalej →</button>
+      </div>
+    </div>
+    <div class="tutor-hint" id="tutorHint">Masz problem? Pomogę! 👋</div>
+    <button class="tutor-launch" id="tutorToggle" type="button" aria-expanded="false" aria-controls="tutorPanel" aria-label="Otwórz korepetytora – Profesora Tygrysa">
+      <img src="tiger-tutor.png" alt="Dorosły animowany tygrys-nauczyciel w granatowej bluzie, trzymający książkę do matematyki" />
+    </button>
+  </aside>
 
   <script>
     const TASKS = [
@@ -1816,6 +1861,67 @@ b) 217°   |    \\ c) 333°`,
       };
       applyTheme(initialDark);
       button.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
+    })();
+
+    // Tiger tutor: guided explanation for the task currently nearest the top of the viewport.
+    (() => {
+      const panel = document.getElementById("tutorPanel");
+      const toggle = document.getElementById("tutorToggle");
+      const stepNode = document.getElementById("tutorStep");
+      const hint = document.getElementById("tutorHint");
+      let lesson = [];
+      let lessonIndex = 0;
+      let currentTask = null;
+      const currentVisibleTask = () => {
+        const cards = [...document.querySelectorAll("#tasksContainer article[id^='zadanie-']")];
+        if (!cards.length) return TASKS[0];
+        const visible = cards.filter(el => el.getBoundingClientRect().bottom > 120);
+        const target = visible.sort((a,b) => Math.abs(a.getBoundingClientRect().top - 150) - Math.abs(b.getBoundingClientRect().top - 150))[0] || cards[0];
+        return TASKS.find(t => t.id === Number(target.id.replace("zadanie-", ""))) || TASKS[0];
+      };
+      const buildLesson = (t) => [
+        `<b>Treść zadania ${t.id}:</b> ${t.tresc}`,
+        `<b>Najpierw pomyśl:</b> ${t.intuition}`,
+        ...t.steps.map((item, i) => `<b>Krok ${i+1}:</b> ${item}`),
+        `<b>Uważaj na pułapkę:</b> ${t.deep.trap}`,
+        `<b>Wynik:</b> ${t.answer}`
+      ];
+      const showStep = () => {
+        if (!lesson.length) return;
+        stepNode.innerHTML = `<div style="color:var(--muted);font-size:.78rem;margin-bottom:6px">Zadanie ${currentTask.id} • etap ${lessonIndex+1}/${lesson.length}</div>${lesson[lessonIndex]}`;
+        document.getElementById("tutorPrev").disabled = lessonIndex === 0;
+        document.getElementById("tutorNext").textContent = lessonIndex === lesson.length-1 ? "Od początku ↻" : "Dalej →";
+        if (window.renderMathInElement) renderMathInElement(stepNode, {delimiters:[{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}], throwOnError:false});
+      };
+      const openTutor = () => {
+        currentTask = currentVisibleTask(); lesson = buildLesson(currentTask); lessonIndex = 0;
+        panel.hidden = false; toggle.setAttribute("aria-expanded","true"); hint.textContent = "Już tłumaczę! 🐯"; showStep();
+      };
+      toggle.addEventListener("click", () => panel.hidden ? openTutor() : (panel.hidden=true, toggle.setAttribute("aria-expanded","false"), hint.textContent="Masz problem? Pomogę! 👋"));
+      document.getElementById("tutorClose").addEventListener("click", () => { panel.hidden=true; toggle.setAttribute("aria-expanded","false"); hint.textContent="Masz problem? Pomogę! 👋"; });
+      document.getElementById("tutorPrev").addEventListener("click", () => { lessonIndex=Math.max(0,lessonIndex-1); showStep(); });
+      document.getElementById("tutorNext").addEventListener("click", () => { lessonIndex=lessonIndex===lesson.length-1?0:lessonIndex+1; showStep(); });
+      const selectTaskForTutor = (id) => {
+        const t = TASKS.find(x => x.id === Number(id));
+        if (!t) return;
+        currentTask = t;
+        lesson = buildLesson(t);
+        lessonIndex = 0;
+        panel.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        hint.textContent = `Omawiam zadanie ${t.id} — słuchaj uważnie! 🐯`;
+        showStep();
+      };
+      // Kliknięcie dowolnego zadania automatycznie pokazuje chmurkę z omówieniem.
+      document.getElementById("tasksContainer").addEventListener("click", (event) => {
+        const card = event.target.closest("article[id^='zadanie-']");
+        if (card) selectTaskForTutor(card.id.replace("zadanie-", ""));
+      });
+      // Tak samo działa wybór zadania z listy nawigacyjnej.
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#zadanie-']");
+        if (link) selectTaskForTutor(link.getAttribute("href").replace("#zadanie-", ""));
+      });
     })();
 
     window.addEventListener("DOMContentLoaded", () => {

@@ -728,57 +728,22 @@
     .tutor-controls { display:flex; gap:8px; margin-top:12px; }
     .tutor-controls .btn { flex:1; justify-content:center; }
     .tutor-launch { width:148px; height:178px; border:0; padding:0; background:transparent; cursor:pointer; filter: drop-shadow(0 8px 10px rgba(15,23,42,.22)); animation: tiger-float 2.8s ease-in-out infinite; }
+    /* Larger mascot on desktop; keep a compact footprint on phones. */
+    @media (min-width: 1024px) {
+      .tiger-tutor { right: 24px; bottom: 20px; gap: 12px; }
+      .tutor-launch { width: 260px; height: 330px; }
+      .tutor-panel { width: 430px; max-height: min(62vh, 620px); padding: 20px; border-radius: 24px; }
+      .tutor-step { font-size: 1.04rem; line-height: 1.7; }
+      .tutor-panel-head strong { font-size: 1.12rem; }
+      .tutor-hint { font-size: .9rem; padding: 9px 14px; }
+    }
+    .tutor-voice-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .tutor-voice-controls .btn { flex:1 1 auto; justify-content:center; }
+    .tutor-voice-status { color:var(--muted); font-size:.75rem; margin-top:6px; min-height:1em; }
     .tutor-launch img { width:100%; height:100%; object-fit:contain; object-position:bottom; }
     .tutor-launch:focus-visible { outline:3px solid #3b82f6; outline-offset:3px; border-radius:18px; }
     .tutor-hint { background:#1d4ed8; color:white; padding:7px 11px; border-radius:14px 14px 4px 14px; font-size:.78rem; font-weight:700; box-shadow:0 5px 16px rgba(29,78,216,.25); }
-    /* Tutor panel follows the active page theme, including nested content and controls. */
-    .tutor-panel {
-      --tutor-panel-bg: #ffffff;
-      --tutor-panel-ink: #0f172a;
-      --tutor-panel-muted: #64748b;
-      --tutor-panel-line: #dbe2ec;
-      --tutor-panel-button: #f1f5f9;
-      --tutor-panel-button-hover: #e2e8f0;
-      background: var(--tutor-panel-bg) !important;
-      color: var(--tutor-panel-ink) !important;
-      border-color: var(--tutor-panel-line) !important;
-      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
-    }
-    .tutor-panel::after {
-      background: var(--tutor-panel-bg) !important;
-      border-color: var(--tutor-panel-line) !important;
-    }
-    .tutor-panel-head, .tutor-panel-head strong, .tutor-step,
-    .tutor-step p, .tutor-step span, .tutor-step li, .tutor-step div {
-      color: var(--tutor-panel-ink);
-    }
-    .tutor-panel .tutor-step [style*="--muted"] { color: var(--tutor-panel-muted) !important; }
-    .tutor-panel .tutor-controls .btn {
-      background: var(--tutor-panel-button) !important;
-      color: var(--tutor-panel-ink) !important;
-      border-color: var(--tutor-panel-line) !important;
-    }
-    .tutor-panel .tutor-controls .btn:hover:not(:disabled) {
-      background: var(--tutor-panel-button-hover) !important;
-    }
-    .tutor-panel .tutor-controls .btn.active {
-      background: #2563eb !important;
-      border-color: #2563eb !important;
-      color: #ffffff !important;
-    }
-    .tutor-panel .tutor-controls .btn:disabled { opacity: .45; }
-    html.dark .tutor-panel {
-      --tutor-panel-bg: #111c2e;
-      --tutor-panel-ink: #e5edf8;
-      --tutor-panel-muted: #a8b6ca;
-      --tutor-panel-line: #334155;
-      --tutor-panel-button: #1e293b;
-      --tutor-panel-button-hover: #334155;
-    }
-    html.dark .tutor-panel .tutor-step strong,
-    html.dark .tutor-panel .tutor-step b { color: #bfdbfe; }
-    html.dark .tutor-panel .tutor-step .katex,
-    html.dark .tutor-panel .tutor-step .katex * { color: var(--tutor-panel-ink) !important; }
+    html.dark .tutor-panel { background:#111c2e; border-color:#334155; color:#e5edf8; }
     @keyframes tiger-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
     @keyframes tutor-pop { from { opacity:0; transform:scale(.94) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
     @media (max-width: 480px) {
@@ -902,6 +867,11 @@
         <button class="btn btn-sm" id="tutorPrev" type="button">← Wstecz</button>
         <button class="btn btn-sm active" id="tutorNext" type="button">Dalej →</button>
       </div>
+      <div class="tutor-voice-controls">
+        <button class="btn btn-sm active" id="tutorSpeak" type="button">🔊 Odtwórz głosem</button>
+        <button class="btn btn-sm" id="tutorStop" type="button">⏹ Zatrzymaj</button>
+      </div>
+      <div class="tutor-voice-status" id="tutorVoiceStatus" aria-live="polite">Tygrys może czytać wyjaśnienia na głos.</div>
     </div>
     <div class="tutor-hint" id="tutorHint">Masz problem? Pomogę! 👋</div>
     <button class="tutor-launch" id="tutorToggle" type="button" aria-expanded="false" aria-controls="tutorPanel" aria-label="Otwórz korepetytora – Profesora Tygrysa">
@@ -1919,6 +1889,30 @@ b) 217°   |    \\ c) 333°`,
       let lesson = [];
       let lessonIndex = 0;
       let currentTask = null;
+      const voiceStatus = document.getElementById("tutorVoiceStatus");
+      const voiceSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+      const stopSpeaking = () => {
+        if (voiceSupported) window.speechSynthesis.cancel();
+        if (voiceStatus) voiceStatus.textContent = "Odtwarzanie zatrzymane.";
+      };
+      const speakCurrentStep = () => {
+        if (!voiceSupported) {
+          voiceStatus.textContent = "Ta przeglądarka nie obsługuje czytania głosowego.";
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const plain = stepNode.innerText.replace(/\s+/g, " ").trim();
+        const utterance = new SpeechSynthesisUtterance(plain);
+        utterance.lang = "pl-PL";
+        utterance.rate = 0.94;
+        utterance.pitch = 1.0;
+        const polishVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("pl"));
+        if (polishVoice) utterance.voice = polishVoice;
+        utterance.onstart = () => { voiceStatus.textContent = "🐯 Profesor Tygrys mówi…"; };
+        utterance.onend = () => { voiceStatus.textContent = "Gotowe! Możesz przejść do kolejnego kroku."; };
+        utterance.onerror = () => { voiceStatus.textContent = "Nie udało się odtworzyć głosu. Spróbuj ponownie."; };
+        window.speechSynthesis.speak(utterance);
+      };
       const currentVisibleTask = () => {
         const cards = [...document.querySelectorAll("#tasksContainer article[id^='zadanie-']")];
         if (!cards.length) return TASKS[0];
@@ -1945,9 +1939,11 @@ b) 217°   |    \\ c) 333°`,
         panel.hidden = false; toggle.setAttribute("aria-expanded","true"); hint.textContent = "Już tłumaczę! 🐯"; showStep();
       };
       toggle.addEventListener("click", () => panel.hidden ? openTutor() : (panel.hidden=true, toggle.setAttribute("aria-expanded","false"), hint.textContent="Masz problem? Pomogę! 👋"));
-      document.getElementById("tutorClose").addEventListener("click", () => { panel.hidden=true; toggle.setAttribute("aria-expanded","false"); hint.textContent="Masz problem? Pomogę! 👋"; });
-      document.getElementById("tutorPrev").addEventListener("click", () => { lessonIndex=Math.max(0,lessonIndex-1); showStep(); });
-      document.getElementById("tutorNext").addEventListener("click", () => { lessonIndex=lessonIndex===lesson.length-1?0:lessonIndex+1; showStep(); });
+      document.getElementById("tutorClose").addEventListener("click", () => { stopSpeaking(); panel.hidden=true; toggle.setAttribute("aria-expanded","false"); hint.textContent="Masz problem? Pomogę! 👋"; });
+      document.getElementById("tutorPrev").addEventListener("click", () => { lessonIndex=Math.max(0,lessonIndex-1); showStep(); speakCurrentStep(); });
+      document.getElementById("tutorNext").addEventListener("click", () => { lessonIndex=lessonIndex===lesson.length-1?0:lessonIndex+1; showStep(); speakCurrentStep(); });
+      document.getElementById("tutorSpeak").addEventListener("click", speakCurrentStep);
+      document.getElementById("tutorStop").addEventListener("click", stopSpeaking);
       const selectTaskForTutor = (id) => {
         const t = TASKS.find(x => x.id === Number(id));
         if (!t) return;
@@ -1958,6 +1954,8 @@ b) 217°   |    \\ c) 333°`,
         toggle.setAttribute("aria-expanded", "true");
         hint.textContent = `Omawiam zadanie ${t.id} — słuchaj uważnie! 🐯`;
         showStep();
+        // Read the opening explanation aloud when a task is selected.
+        speakCurrentStep();
       };
       // Kliknięcie dowolnego zadania automatycznie pokazuje chmurkę z omówieniem.
       document.getElementById("tasksContainer").addEventListener("click", (event) => {

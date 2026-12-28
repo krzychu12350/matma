@@ -731,7 +731,54 @@
     .tutor-launch img { width:100%; height:100%; object-fit:contain; object-position:bottom; }
     .tutor-launch:focus-visible { outline:3px solid #3b82f6; outline-offset:3px; border-radius:18px; }
     .tutor-hint { background:#1d4ed8; color:white; padding:7px 11px; border-radius:14px 14px 4px 14px; font-size:.78rem; font-weight:700; box-shadow:0 5px 16px rgba(29,78,216,.25); }
-    html.dark .tutor-panel { background:#111c2e; border-color:#334155; color:#e5edf8; }
+    /* Tutor panel follows the active page theme, including nested content and controls. */
+    .tutor-panel {
+      --tutor-panel-bg: #ffffff;
+      --tutor-panel-ink: #0f172a;
+      --tutor-panel-muted: #64748b;
+      --tutor-panel-line: #dbe2ec;
+      --tutor-panel-button: #f1f5f9;
+      --tutor-panel-button-hover: #e2e8f0;
+      background: var(--tutor-panel-bg) !important;
+      color: var(--tutor-panel-ink) !important;
+      border-color: var(--tutor-panel-line) !important;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .tutor-panel::after {
+      background: var(--tutor-panel-bg) !important;
+      border-color: var(--tutor-panel-line) !important;
+    }
+    .tutor-panel-head, .tutor-panel-head strong, .tutor-step,
+    .tutor-step p, .tutor-step span, .tutor-step li, .tutor-step div {
+      color: var(--tutor-panel-ink);
+    }
+    .tutor-panel .tutor-step [style*="--muted"] { color: var(--tutor-panel-muted) !important; }
+    .tutor-panel .tutor-controls .btn {
+      background: var(--tutor-panel-button) !important;
+      color: var(--tutor-panel-ink) !important;
+      border-color: var(--tutor-panel-line) !important;
+    }
+    .tutor-panel .tutor-controls .btn:hover:not(:disabled) {
+      background: var(--tutor-panel-button-hover) !important;
+    }
+    .tutor-panel .tutor-controls .btn.active {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+    .tutor-panel .tutor-controls .btn:disabled { opacity: .45; }
+    html.dark .tutor-panel {
+      --tutor-panel-bg: #111c2e;
+      --tutor-panel-ink: #e5edf8;
+      --tutor-panel-muted: #a8b6ca;
+      --tutor-panel-line: #334155;
+      --tutor-panel-button: #1e293b;
+      --tutor-panel-button-hover: #334155;
+    }
+    html.dark .tutor-panel .tutor-step strong,
+    html.dark .tutor-panel .tutor-step b { color: #bfdbfe; }
+    html.dark .tutor-panel .tutor-step .katex,
+    html.dark .tutor-panel .tutor-step .katex * { color: var(--tutor-panel-ink) !important; }
     @keyframes tiger-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
     @keyframes tutor-pop { from { opacity:0; transform:scale(.94) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
     @media (max-width: 480px) {
